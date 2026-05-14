@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prime Shine Admin</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Prime Shine Admin Dashboard</h1>
+      <p>Start date = Wash 1. 15 days later = Wash 2. Repeats monthly.</p>
+    </div>
+    <div class="topActions">
+      <button id="generateBtn" class="primary">Generate Upcoming Schedules</button>
+      <button id="logoutBtn" class="danger ghost">Logout</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button data-tab="overview" class="active">Overview</button>
+    <button data-tab="customers">Customers</button>
+    <button data-tab="washes">Washes</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+
+  <main class="layout">
+    <section id="overview" class="tabPanel active">
+      <div class="grid two">
+        <section class="card">
+          <h2>Today’s Schedule</h2>
+          <div id="todayList" class="list"></div>
+        </section>
+        <section class="card">
+          <h2>Revenue</h2>
+          <div id="revenueBox" class="stats"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="customers" class="tabPanel">
+      <section class="card">
+        <h2>Add / Edit Customer</h2>
+        <p class="small">Enter one start date only. The system automatically creates the second wash 15 days later every month.</p>
+        <form id="customerForm">
+          <input id="customerId" type="hidden"/>
+          <div class="grid two">
+            <label>Name <input id="name" required></label>
+            <label>Phone <input id="phone" placeholder="+18483364638"></label>
+            <label>Email <input id="email" type="email"></label>
+            <label>Membership
+              <select id="membership">
+                <option value="basic">Basic: 1 car, 2 washes/month</option>
+                <option value="standard">Standard: 2 cars, 2 washes each/month</option>
+                <option value="premium">Premium: 3 cars, 2 washes each/month</option>
+              </select>
+            </label>
+            <label>Start Date <input id="startDate" type="date" required></label>
+            <label>Status
+              <select id="status">
+                <option value="active">Active</option>
+                <option value="paused">Paused</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </label>
+            <label class="spanAll">Address <input id="address"></label>
+            <label class="spanAll">Notes <textarea id="notes" rows="2"></textarea></label>
+          </div>
+          <h3>Cars</h3>
+          <p id="carHelp" class="small"></p>
+          <div id="carInputs"></div>
+          <div class="actions">
+            <button class="primary" type="submit">Save Customer</button>
+            <button class="ghost" type="button" id="resetFormBtn">Clear Form</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="sectionHead">
+          <h2>Customers</h2>
+          <input id="customerSearch" placeholder="Search...">
+        </div>
+        <div id="customerList" class="list"></div>
+      </section>
+    </section>
+
+    <section id="washes" class="tabPanel">
+      <section class="card">
+        <div class="sectionHead">
+          <h2>Wash Schedule / History</h2>
+          <select id="washFilter">
+            <option value="all">All</option>
+            <option value="today">Today</option>
+            <option value="scheduled">Scheduled</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div id="washList" class="list"></div>
+      </section>
+    </section>
+
+    <section id="settings" class="tabPanel">
+      <section class="card">
+        <h2>Membership Prices</h2>
+        <div class="grid three">
+          <label>Basic <input id="priceBasic" type="number"></label>
+          <label>Standard <input id="priceStandard" type="number"></label>
+          <label>Premium <input id="pricePremium" type="number"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Square Links</h2>
+        <div class="grid two">
+          <label>Basic Link <input id="squareBasic"></label>
+          <label>Standard Link <input id="squareStandard"></label>
+          <label>Premium Link <input id="squarePremium"></label>
+          <label>Tip Link <input id="squareTip"></label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Business Info</h2>
+        <div class="grid three">
+          <label>Name <input id="businessName"></label>
+          <label>Phone <input id="businessPhone"></label>
+          <label>City <input id="businessCity"></label>
+        </div>
+        <button id="saveSettingsBtn" class="primary">Save Settings</button>
+      </section>
+
+      <section class="card">
+        <h2>Admin Password</h2>
+        <label>New Password <input id="newPassword" type="password"></label>
+        <button id="passwordBtn" class="primary">Update Password</button>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="completeDialog">
+    <form method="dialog" class="dialogBox">
+      <h2>Complete Wash</h2>
+      <p id="completeInfo"></p>
+      <label>Tip Amount <input id="tipAmount" type="number" value="0"></label>
+      <label>Notes <textarea id="completeNotes" rows="2"></textarea></label>
+      <label>Customer Signature <canvas id="signaturePad" width="420" height="160"></canvas></label>
+      <div class="actions">
+        <button type="button" id="clearSignatureBtn" class="ghost">Clear Signature</button>
+        <button type="button" id="markCompleteBtn" class="primary">Mark Completed</button>
+        <button class="ghost">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

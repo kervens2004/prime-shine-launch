@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prime Shine Admin Login</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body class="loginBody">
+  <main class="loginCard">
+    <div class="brandMark">PS</div>
+    <h1>Prime Shine Admin</h1>
+    <p>Launch system for customers, schedules, Square links, tips, and signatures.</p>
+    <form id="loginForm">
+      <label>Admin Password
+        <input id="password" type="password" required placeholder="Enter admin password"/>
+      </label>
+      <button class="primary" type="submit">Login</button>
+    </form>
+    <p id="error" class="error"></p>
+  </main>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ password: document.getElementById("password").value })
+      });
+      if (res.ok) location.href = "/admin.html";
+      else document.getElementById("error").textContent = "Wrong password.";
+    });
+  </script>
+</body>
+</html>
